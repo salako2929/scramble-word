@@ -1,0 +1,25 @@
+#container {
+  background: rgb(214, 211, 211);
+  padding: 20px;
+}
+#userInput{
+    outline: none;
+    border: none;
+}
+#btns {
+  margin: 20px;
+}
+#submitBtn {
+  padding: 0.5rem;
+  border-radius: 5px;
+  outline: none;
+  border: none;
+  cursor: pointer;
+}
+#nextBtn {
+  padding: 0.5rem;
+  border-radius: 5px;
+  outline: none;
+  border: none;
+  cursor: pointer;
+}
