@@ -9,7 +9,8 @@ const gameResult = document.getElementById("game-result");
 const gameCorrections = document.getElementById("game-corrections");
 const resetBtns = document.getElementById("reset-btns");
 const startGame = document.getElementById("startGame");
-
+const gameLevel = document.getElementById("game-level");
+console.log(gameLevel);
 // VARIABLE DECLARATIONS
 let scrambledWords = ["roctdo", "eefvr", "amliaar", "cntecnhiia", "lplpooil"];
 let unscrambledWords = ["doctor", "fever", "malaria", "technician", "lollipop"];
