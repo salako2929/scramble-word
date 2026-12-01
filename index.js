@@ -59,13 +59,15 @@ const fetchWords = async (difficulty) => {
 
 // HANDLES START GAME
 startGame.addEventListener("click", () => {
-  fetchWords("easy");
+  fetchWords("medium");
   if (!isLoading) {
     console.log(puzzles);
     console.log(currentPuzzle);
   } else {
     toggleDisabled(startGame);
     toggleDisabled(submitBtn);
+    gameCorrections.innerHTML = "";
+    gameResult.innerHTML = "";
     console.log("loading...");
   }
 });
@@ -73,7 +75,6 @@ startGame.addEventListener("click", () => {
 function pickNextWord() {
   if (remainingIndices.length === 0) {
     endGame();
-    toggleDisabled(nextBtn);
     return; // this stops the game once all question have been picked
   }
   const randomPos = Math.floor(Math.random() * remainingIndices.length); // this pick a random num based on the length of remainingIndices
@@ -89,7 +90,7 @@ function pickNextWord() {
 
 function endGame() {
   resetTextContent();
-
+  toggleDisabled(submitBtn);
   //Display total score
   gameResult.innerHTML = `Your total score : ${gameAssessment.correct}/${puzzles.length}`;
 
@@ -118,6 +119,7 @@ function endGame() {
       gameAssessment.correct = 0;
       gameAssessment.failed = [];
     } else {
+      toggleDisabled(startGame);
       submitBtn.disabled = true;
       nextBtn.disabled = true;
       unscrambledText.textContent = "Thanks for playing!";
@@ -164,6 +166,7 @@ nextBtn.addEventListener("click", () => {
   nextBtn.disabled = true;
   pickNextWord();
 });
+let eachLine;
 
 function renderCorrections() {
   const correctionHeader = document.createElement("p");
@@ -172,7 +175,7 @@ function renderCorrections() {
   gameResult.appendChild(correctionHeader);
 
   gameAssessment.failed.forEach((item) => {
-    const eachLine = document.createElement("p");
+    eachLine = document.createElement("p");
     eachLine.textContent = `${item.scrambled} = ${item.answer}`;
     gameCorrections.appendChild(eachLine);
   });
