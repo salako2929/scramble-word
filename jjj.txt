@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="container">
+      <h1>UNSCRAMBLE GAME:</h1>
+      <h2 id="unscrambledText"></h2>
+      <label for="userInput">Input the unscrambled your word:</label>
+      <input type="text" id="userInput" />
+      <span id="result"></span><br />
+      <div id="btns">
+        <button id="submitBtn">Submit</button>
+        <button id="nextBtn">Next</button>
+      </div>
+    </div>
+    <script>
+      const unscrambledText = document.getElementById("unscrambledText");
+      const userInput = document.getElementById("userInput");
+      const result = document.getElementById("result");
+      const submitBtn = document.getElementById("submitBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const scrambledWords = [
+        "roctdo",
+        "eefvr",
+        "amliaar",
+        "cntecnhiia",
+        "lplpooil",
+      ];
+      let remainingWords = [...scrambledWords];
+      // console.log(remainingWords);
+      function getNextWord() {
+        const randomIndex = Math.floor(Math.random() * scrambledWords.length);
+        const [choseWord] = remainingWords.splice(randomIndex, 1);
+        return choseWord; 
+      }
+
+      let currentValue = getNextWord();
+      console.log(currentValue);
+
+      const unscrambledWords = [
+        "doctor",
+        "fever",
+        "malaria",
+        "technician",
+        "lollipop",
+      ];
+
+      function gameInstruction() {
+        console.log(currentValue);
+        unscrambledText.textContent = `unscramble the word: ${scrambledWords[currentValue]}`;
+      }
+      gameInstruction();
+      submitBtn.addEventListener("click", () => {
+        if (
+          userInput.value.trim().toLowerCase() === scrambledWords[currentValue]
+        ) {
+          result.textContent = "✔️correct";
+        } else {
+          result.textContent = "❌wrong";
+        }
+      });
+
+      nextBtn.addEventListener("click", () => {
+        currentValue = getNextWord();
+        gameInstruction();
+        userInput.value = "";
+        result.textContent = "";
+      });
+
+      scrambledWords.forEach((scrumbledWord) => {
+        if (!newScrambledWords.includes(scrumbledWord)) {
+          if (newScrambledWords.length !== scrambledWords.length) {
+            newScrambledWords.push(scrumbledWord);
+            console.log(newScrambledWords);
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

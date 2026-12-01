@@ -14,8 +14,9 @@ const startGame = document.getElementById("startGame");
 let scrambledWords = ["roctdo", "eefvr", "amliaar", "cntecnhiia", "lplpooil"];
 let unscrambledWords = ["doctor", "fever", "malaria", "technician", "lollipop"];
 let isLoading = false;
-const apiKey = "apv_23e5bbc8-49f0-481a-987e-14eaf7fbeeb7";
-const apiUrl = "https://api.apiverve.com/v1/wordscramble";
+// const apiKey = "apv_23e5bbc8-49f0-481a-987e-14eaf7fbeeb7";
+const apiUrl =
+  " https://random-word-api.herokuapp.com/word?number=5&diff=5&lang=es";
 let remainingIndices = [];
 const gameAssessment = {
   correct: 0,
@@ -28,27 +29,22 @@ toggleDisabled(nextBtn);
 toggleDisabled(submitBtn);
 
 // FUNCTIONS
-const fetchWords = async (difficulty) => {
-  const requestPayload = difficulty
-    ? `${apiUrl}?difficulty=${difficulty}`
-    : apiUrl;
+const fetchWords = async () => {
   isLoading = true;
   try {
-    const res = await fetch(requestPayload, {
-      headers: { "x-api-key": apiKey },
-    });
+    const res = await fetch(apiUrl);
+    console.log(res);
     // 1. Check res.ok FIRST
     if (!res.ok) {
       throw new Error(`Failed to fetch puzzles: ${res.status}`);
     }
 
     // 2. Parse JSON only after confirming the response succeeded
-    const { data } = await res.json();
+    const data = await res.json();
     if (res.ok) {
       isLoading = false;
-      puzzles = data.puzzles;
+      console.log(data);
       remainingIndices = puzzles.map((_, index) => index);
-      console.log(puzzles);
       pickNextWord();
     }
   } catch (err) {
