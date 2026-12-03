@@ -10,14 +10,15 @@ const gameCorrections = document.getElementById("game-corrections");
 const resetBtns = document.getElementById("reset-btns");
 const startGame = document.getElementById("startGame");
 const gameLevel = document.getElementById("game-level");
-console.log(gameLevel);
+console.log(gameLevel.options);
 // VARIABLE DECLARATIONS
 let scrambledWords = ["roctdo", "eefvr", "amliaar", "cntecnhiia", "lplpooil"];
 let unscrambledWords = ["doctor", "fever", "malaria", "technician", "lollipop"];
 let isLoading = false;
 // const apiKey = "apv_23e5bbc8-49f0-481a-987e-14eaf7fbeeb7";
-const apiUrl =
-  " https://random-word-api.herokuapp.com/word?number=5&diff=5&lang=es";
+let count = 1;
+
+const apiUrl = ` https://random-word-api.herokuapp.com/word?number=5&diff=${count}&lang=es`;
 let remainingIndices = [];
 const gameAssessment = {
   correct: 0,
@@ -28,6 +29,16 @@ let currentPuzzle;
 let index;
 toggleDisabled(nextBtn);
 toggleDisabled(submitBtn);
+
+gameLevel.addEventListener("change", (e) => {
+  if (e.target.selectedOptions[0] === gameLevel.options[1]) {
+    return (count = 1);
+  } else if (e.target.selectedOptions[0] === gameLevel.options[2]) {
+    return (count = 3);
+  } else {
+    return (count = 5);
+  }
+});
 
 // FUNCTIONS
 const fetchWords = async () => {
