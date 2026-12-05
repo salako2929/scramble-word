@@ -16,7 +16,6 @@ const languagePreference = document.getElementById("language");
 let scrambledWords = ["roctdo", "eefvr", "amliaar", "cntecnhiia", "lplpooil"];
 let unscrambledWords = ["doctor", "fever", "malaria", "technician", "lollipop"];
 let isLoading = false;
-// const apiKey = "apv_23e5bbc8-49f0-481a-987e-14eaf7fbeeb7";
 let count = 1;
 let language = "en";
 
@@ -47,8 +46,10 @@ const fetchWords = async () => {
     if (res.ok) {
       isLoading = false;
       console.log(data);
+      puzzles = data;
       remainingIndices = puzzles.map((_, index) => index);
       pickNextWord();
+      console.log(remainingIndices);
     }
   } catch (err) {
     console.error(err.message);
@@ -131,7 +132,10 @@ function fetchUrl() {
   return apiUrl;
 }
 fetchUrl();
-
+// RANDOM WORD LOGIC
+function rondomisePuzzle(){
+  
+}
 // PICK NEXT WORD LOGIC
 function pickNextWord() {
   if (remainingIndices.length === 0) {
