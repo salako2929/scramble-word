@@ -10,15 +10,16 @@ const gameCorrections = document.getElementById("game-corrections");
 const resetBtns = document.getElementById("reset-btns");
 const startGame = document.getElementById("startGame");
 const gameLevel = document.getElementById("game-level");
-console.log(gameLevel.options);
+const languagePreference = document.getElementById("language");
+
 // VARIABLE DECLARATIONS
 let scrambledWords = ["roctdo", "eefvr", "amliaar", "cntecnhiia", "lplpooil"];
 let unscrambledWords = ["doctor", "fever", "malaria", "technician", "lollipop"];
 let isLoading = false;
 // const apiKey = "apv_23e5bbc8-49f0-481a-987e-14eaf7fbeeb7";
 let count = 1;
+let language = "en";
 
-const apiUrl = ` https://random-word-api.herokuapp.com/word?number=5&diff=${count}&lang=es`;
 let remainingIndices = [];
 const gameAssessment = {
   correct: 0,
@@ -30,21 +31,11 @@ let index;
 toggleDisabled(nextBtn);
 toggleDisabled(submitBtn);
 
-gameLevel.addEventListener("change", (e) => {
-  if (e.target.selectedOptions[0] === gameLevel.options[1]) {
-    return (count = 1);
-  } else if (e.target.selectedOptions[0] === gameLevel.options[2]) {
-    return (count = 3);
-  } else {
-    return (count = 5);
-  }
-});
-
 // FUNCTIONS
 const fetchWords = async () => {
   isLoading = true;
   try {
-    const res = await fetch(apiUrl);
+    const res = await fetch(fetchUrl());
     console.log(res);
     // 1. Check res.ok FIRST
     if (!res.ok) {
@@ -65,6 +56,60 @@ const fetchWords = async () => {
   }
 };
 
+// GAME LEVEL LOGIC
+gameLevel.addEventListener("change", (e) => {
+  fetchUrl();
+  if (e.target.selectedOptions[0] === gameLevel.options[1]) {
+    return (count = 1);
+  } else if (e.target.selectedOptions[0] === gameLevel.options[2]) {
+    return (count = 3);
+  } else {
+    return (count = 5);
+  }
+});
+
+// LANGUAGE-PREFERENCE LOGIC
+languagePreference.addEventListener("change", (e) => {
+  fetchUrl();
+  switch (e.target.value) {
+    case "en":
+      language;
+      console.log(language);
+      break;
+    case "es":
+      language = "es";
+      console.log(language, "spanish");
+      break;
+    case "it":
+      language = "it";
+      console.log(language, "italian");
+      break;
+    case "de":
+      language = "de";
+      console.log(language, "german");
+      break;
+    case "fr":
+      language = "fr";
+      console.log(language, "french");
+      break;
+    case "zh":
+      language = "zh";
+      console.log(language, "chinese");
+      break;
+    case "pt-br":
+      language = "pt-br";
+      console.log(language, "portuguese");
+      break;
+    case "ro":
+      language = "ro";
+      console.log(language, "romanian");
+      break;
+    default:
+      language = "tr";
+      console.log(language, "turkish");
+  }
+});
+
 // HANDLES START GAME
 startGame.addEventListener("click", () => {
   fetchWords("medium");
@@ -80,6 +125,14 @@ startGame.addEventListener("click", () => {
   }
 });
 
+// FETCH URL API
+function fetchUrl() {
+  const apiUrl = ` https://random-word-api.herokuapp.com/word?number=5&diff=${count}&lang=${language}`;
+  return apiUrl;
+}
+fetchUrl();
+
+// PICK NEXT WORD LOGIC
 function pickNextWord() {
   if (remainingIndices.length === 0) {
     endGame();
