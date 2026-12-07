@@ -14,7 +14,6 @@ const languagePreference = document.getElementById("language");
 
 // VARIABLE DECLARATIONS
 let scrambledWords = ["roctdo", "eefvr", "amliaar", "cntecnhiia", "lplpooil"];
-let unscrambledWords = ["doctor", "fever", "malaria", "technician", "lollipop"];
 let isLoading = false;
 let count = 1;
 let language = "en";
@@ -24,7 +23,8 @@ const gameAssessment = {
   correct: 0,
   failed: [],
 };
-let puzzles;
+let puzzles = [];
+let unscrambledWords = [];
 let currentPuzzle;
 let index;
 toggleDisabled(nextBtn);
@@ -46,10 +46,15 @@ const fetchWords = async () => {
     if (res.ok) {
       isLoading = false;
       console.log(data);
-      puzzles = data;
+      unscrambledWords = [...data];
+      data.forEach((word) => {
+        puzzles.push(scrambleWord(word));
+      });
       remainingIndices = puzzles.map((_, index) => index);
       pickNextWord();
       console.log(remainingIndices);
+
+      // return puzzles;
     }
   } catch (err) {
     console.error(err.message);
@@ -132,10 +137,18 @@ function fetchUrl() {
   return apiUrl;
 }
 fetchUrl();
+
 // RANDOM WORD LOGIC
-function rondomisePuzzle(){
-  
+function scrambleWord(word) {
+  const wordArr = [...word];
+  for (let i = wordArr.length - 1; i > 0; i--) {
+    const random = Math.floor(Math.random() * (i + 1));
+    [wordArr[i], wordArr[random]] = [wordArr[random], wordArr[i]];
+  }
+  console.log(wordArr.join(""));
+  return wordArr.join("");
 }
+
 // PICK NEXT WORD LOGIC
 function pickNextWord() {
   if (remainingIndices.length === 0) {
@@ -148,7 +161,7 @@ function pickNextWord() {
   // console.log(index);
   remainingIndices.splice(randomPos, 1); // remove so it can't repeat(stating where it will start and how many element it removing from the array)
 
-  currentPuzzle = puzzles[index].scrambled;
+  currentPuzzle = puzzles[index];
   currentAnswer = resetTextContent();
   renderPuzzle(currentPuzzle);
 }
@@ -216,7 +229,7 @@ submitBtn.addEventListener("click", () => {
   nextBtn.disabled = false;
   const isCorrect =
     userInput.value.trim().toLowerCase() ===
-    puzzles[index].answer.toLowerCase();
+    unscrambledWords[index].toLowerCase();
   if (isCorrect) {
     result.textContent = "✔️ correct";
     gameAssessment.correct++;
