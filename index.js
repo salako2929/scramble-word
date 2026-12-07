@@ -13,7 +13,7 @@ const gameLevel = document.getElementById("game-level");
 const languagePreference = document.getElementById("language");
 
 // VARIABLE DECLARATIONS
-let scrambledWords = ["roctdo", "eefvr", "amliaar", "cntecnhiia", "lplpooil"];
+// let scrambledWords = ["roctdo", "eefvr", "amliaar", "cntecnhiia", "lplpooil"];
 let isLoading = false;
 let count = 1;
 let language = "en";
@@ -23,7 +23,7 @@ const gameAssessment = {
   correct: 0,
   failed: [],
 };
-let puzzles = [];
+let scrambledWords = [];
 let unscrambledWords = [];
 let currentPuzzle;
 let index;
@@ -48,13 +48,13 @@ const fetchWords = async () => {
       console.log(data);
       unscrambledWords = [...data];
       data.forEach((word) => {
-        puzzles.push(scrambleWord(word));
+        scrambledWords.push(scrambleWord(word));
       });
-      remainingIndices = puzzles.map((_, index) => index);
+      remainingIndices = scrambledWords.map((_, index) => index);
       pickNextWord();
       console.log(remainingIndices);
 
-      // return puzzles;
+      // return scrambledWords;
     }
   } catch (err) {
     console.error(err.message);
@@ -118,14 +118,15 @@ languagePreference.addEventListener("change", (e) => {
 
 // HANDLES START GAME
 startGame.addEventListener("click", () => {
-  fetchWords("medium");
+  fetchWords();
   if (!isLoading) {
-    console.log(puzzles);
-    console.log(currentPuzzle);
+    // console.log(puzzles);
+    // console.log(currentPuzzle);
   } else {
     toggleDisabled(startGame);
     toggleDisabled(submitBtn);
     gameCorrections.innerHTML = "";
+    // gameResult.textContent = "...Loading";
     gameResult.innerHTML = "";
     console.log("loading...");
   }
@@ -161,7 +162,7 @@ function pickNextWord() {
   // console.log(index);
   remainingIndices.splice(randomPos, 1); // remove so it can't repeat(stating where it will start and how many element it removing from the array)
 
-  currentPuzzle = puzzles[index];
+  currentPuzzle = scrambledWords[index];
   currentAnswer = resetTextContent();
   renderPuzzle(currentPuzzle);
 }
@@ -170,7 +171,7 @@ function endGame() {
   resetTextContent();
   toggleDisabled(submitBtn);
   //Display total score
-  gameResult.innerHTML = `Your total score : ${gameAssessment.correct}/${puzzles.length}`;
+  gameResult.innerHTML = `Your total score : ${gameAssessment.correct}/${scrambledWords.length}`;
 
   if (gameAssessment.failed.length) {
     renderCorrections();
@@ -187,7 +188,7 @@ function endGame() {
   //RESET LOGIC
   function handleResetClick(e) {
     if (e.target.matches(".playAgain-btn")) {
-      fetchWords("easy");
+      fetchWords();
       pickNextWord();
       resetTextContent();
       //   nextBtn.disabled = false;
@@ -235,7 +236,7 @@ submitBtn.addEventListener("click", () => {
     gameAssessment.correct++;
   } else {
     result.textContent = "❌ wrong";
-    gameAssessment.failed.push(puzzles[index]);
+    gameAssessment.failed.push(scrambledWords[index]);
   }
 });
 
@@ -253,8 +254,9 @@ function renderCorrections() {
   gameResult.appendChild(correctionHeader);
 
   gameAssessment.failed.forEach((item) => {
+    console.log(item);
     eachLine = document.createElement("p");
-    eachLine.textContent = `${item.scrambled} = ${item.answer}`;
+    eachLine.textContent = `${item} = ${item}`;
     gameCorrections.appendChild(eachLine);
   });
   console.log(gameAssessment.failed);
