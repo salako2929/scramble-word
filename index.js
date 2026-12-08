@@ -53,6 +53,7 @@ const fetchWords = async () => {
       remainingIndices = scrambledWords.map((_, index) => index);
       pickNextWord();
       console.log(remainingIndices);
+      submitBtn.disabled = false;
 
       // return scrambledWords;
     }
@@ -191,12 +192,14 @@ function endGame() {
       fetchWords();
       pickNextWord();
       resetTextContent();
-      //   nextBtn.disabled = false;
       gameResult.textContent = "";
       gameCorrections.textContent = "";
       resetBtns.innerHTML = "";
       gameAssessment.correct = 0;
-      gameAssessment.failed = [];
+      gameAssessment.correction[0].failed = [];
+      gameAssessment.correction[1].corrected = [];
+      scrambledWords = [];
+      toggleDisabled(submitBtn);
     } else {
       toggleDisabled(startGame);
       submitBtn.disabled = true;
@@ -231,6 +234,7 @@ submitBtn.addEventListener("click", () => {
   const isCorrect =
     userInput.value.trim().toLowerCase() ===
     unscrambledWords[index].toLowerCase();
+  console.log(unscrambledWords[index].toLowerCase());
   if (isCorrect) {
     result.textContent = "✔️ correct";
     gameAssessment.correct++;
