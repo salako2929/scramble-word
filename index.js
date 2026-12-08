@@ -21,7 +21,7 @@ let language = "en";
 let remainingIndices = [];
 const gameAssessment = {
   correct: 0,
-  failed: [],
+  correction: [{ failed: [] }, { corrected: [] }],
 };
 let scrambledWords = [];
 let unscrambledWords = [];
@@ -173,7 +173,7 @@ function endGame() {
   //Display total score
   gameResult.innerHTML = `Your total score : ${gameAssessment.correct}/${scrambledWords.length}`;
 
-  if (gameAssessment.failed.length) {
+  if (gameAssessment.correction.length) {
     renderCorrections();
   }
 
@@ -236,7 +236,8 @@ submitBtn.addEventListener("click", () => {
     gameAssessment.correct++;
   } else {
     result.textContent = "❌ wrong";
-    gameAssessment.failed.push(scrambledWords[index]);
+    gameAssessment.correction[0].failed.push(scrambledWords[index]);
+    gameAssessment.correction[1].corrected.push(unscrambledWords[index]);
   }
 });
 
@@ -253,12 +254,9 @@ function renderCorrections() {
   correctionHeader.textContent = "Misspelled words";
   gameResult.appendChild(correctionHeader);
 
-  gameAssessment.failed.forEach((item) => {
-    console.log(item);
+  for (let i = 0; i < gameAssessment.correction[0].failed.length; i++) {
     eachLine = document.createElement("p");
-    eachLine.textContent = `${item} = ${item}`;
+    eachLine.textContent = `${gameAssessment.correction[0].failed[i]} = ${gameAssessment.correction[1].corrected[i]}`;
     gameCorrections.appendChild(eachLine);
-  });
-  console.log(gameAssessment.failed);
-  console.log("gameAssessment.failed");
+  }
 }
