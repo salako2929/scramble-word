@@ -119,7 +119,7 @@ languagePreference.addEventListener("change", (e) => {
 
 // HANDLES START GAME
 startGame.addEventListener("click", () => {
-  resetTextContent();
+  // resetTextContent();
   gameResult.textContent = "";
   gameCorrections.textContent = "";
   resetBtns.innerHTML = "";
@@ -133,10 +133,10 @@ startGame.addEventListener("click", () => {
   } else {
     // toggleDisabled(startGame);
     // toggleDisabled(submitBtn);
-    gameCorrections.innerHTML = "";
+    // gameCorrections.innerHTML = "";
     // gameResult.textContent = "...Loading";
-    gameResult.innerHTML = "";
-    console.log("loading...");
+    // gameResult.innerHTML = "";
+    renderPuzzle(unscrambledWords);
   }
 });
 
@@ -196,6 +196,8 @@ function endGame() {
 
   //PLAY AGAIN LOGIC
   playAgain.addEventListener("click", () => {
+    isLoading = true;
+    renderPuzzle(unscrambledWords);
     resetTextContent();
     pickNextWord();
     resetGame();
@@ -204,10 +206,10 @@ function endGame() {
   });
   //QUIT GAME LOGIC
   cancel.addEventListener("click", () => {
+    unscrambledText.textContent = "Thanks for playing😊";
     startGame.disabled = true;
     submitBtn.disabled = true;
     nextBtn.disabled = true;
-    unscrambledText.textContent = "Thanks for playing!";
     playAgain.disabled = true;
     cancel.disabled = true;
   });
@@ -233,10 +235,10 @@ function resetTextContent() {
   gameCorrections.textContent = "";
 }
 
-function renderPuzzle(puzzle) {
+function renderPuzzle(unscrambledWords) {
   unscrambledText.textContent = isLoading
     ? "Loading...."
-    : `Unscramble the word: ${puzzle}`;
+    : `Unscramble the word: ${unscrambledWords}`;
 }
 
 //SUBMIT LOGIC
