@@ -207,7 +207,8 @@ function endGame() {
   //QUIT GAME LOGIC
   cancel.addEventListener("click", () => {
     unscrambledText.textContent = "Thanks for playing😊";
-    startGame.disabled = true;
+    startGame.textContent = "Restart Game";
+    result.textContent = "";
     submitBtn.disabled = true;
     nextBtn.disabled = true;
     playAgain.disabled = true;

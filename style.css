@@ -6,23 +6,31 @@
 #userInput {
   outline: none;
   border: none;
+  padding: 5px;
+  width: 30%;
+  border-radius: 0.3rem;
+}
+label{
+  font-size: 20px;
+  font-weight: bold;
+
 }
 #btns {
   margin: 20px;
+  margin-left: 0;
 }
+#nextBtn,
+#startGame,
 #submitBtn {
-  padding: 0.5rem;
+  padding: 1rem;
   border-radius: 5px;
   outline: none;
   border: none;
   cursor: pointer;
-}
-#nextBtn {
-  padding: 0.5rem;
-  border-radius: 5px;
-  outline: none;
-  border: none;
-  cursor: pointer;
+  /* display: flex; */
+  flex-direction: column;
+  gap: 12px;
+  /* justify-content: center; */
 }
 #game-level {
   position: absolute;
@@ -32,6 +40,7 @@
   border: none;
   outline: none;
 }
+
 #language {
   padding: 7px;
   border: none;
