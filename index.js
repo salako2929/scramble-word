@@ -126,6 +126,10 @@ startGame.addEventListener("click", () => {
   scrambledWords = [];
   remainingIndices = [];
   submitBtn.disabled = true;
+  startGame.textContent === "Restart Game"
+    ? (startGame.textContent = "Start Game")
+    : "";
+
   fetchWords();
   if (!isLoading) {
     // console.log(puzzles);
