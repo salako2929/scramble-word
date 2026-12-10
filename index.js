@@ -53,7 +53,7 @@ const fetchWords = async () => {
       remainingIndices = scrambledWords.map((_, index) => index);
       pickNextWord();
       console.log(remainingIndices);
-      submitBtn.disabled = false;
+      // submitBtn.disabled = false;
 
       // return scrambledWords;
     }
@@ -119,13 +119,12 @@ languagePreference.addEventListener("change", (e) => {
 
 // HANDLES START GAME
 startGame.addEventListener("click", () => {
-  // resetTextContent();
   gameResult.textContent = "";
   gameCorrections.textContent = "";
   resetBtns.innerHTML = "";
   scrambledWords = [];
   remainingIndices = [];
-  submitBtn.disabled = true;
+  // submitBtn.disabled = true;
   startGame.textContent === "Restart Game"
     ? (startGame.textContent = "Start Game")
     : "";
@@ -245,6 +244,17 @@ function renderPuzzle(unscrambledWords) {
     ? "Loading...."
     : `Unscramble the word: ${unscrambledWords}`;
 }
+
+userInput.addEventListener("keyup", (e) => {
+  console.log(e.target.value.length);
+  if (e.target.value.length > 0) {
+    submitBtn.disabled = true;
+    console.log("jos");
+  } else {
+    submitBtn.disabled = false;
+    console.log("j");
+  }
+});
 
 //SUBMIT LOGIC
 submitBtn.addEventListener("click", () => {
