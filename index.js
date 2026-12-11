@@ -17,6 +17,7 @@ const languagePreference = document.getElementById("language");
 let isLoading = false;
 let count = 1;
 let language = "en";
+let hasStartGame = false;
 
 let remainingIndices = [];
 const gameAssessment = {
@@ -119,6 +120,7 @@ languagePreference.addEventListener("change", (e) => {
 
 // HANDLES START GAME
 startGame.addEventListener("click", () => {
+  hasStartGame = true;
   gameResult.textContent = "";
   gameCorrections.textContent = "";
   resetBtns.innerHTML = "";
@@ -246,13 +248,10 @@ function renderPuzzle(unscrambledWords) {
 }
 
 userInput.addEventListener("keyup", (e) => {
-  console.log(e.target.value.length);
-  if (e.target.value.length > 0) {
-    submitBtn.disabled = true;
-    console.log("jos");
-  } else {
+  if (e.target.value && hasStartGame) {
     submitBtn.disabled = false;
-    console.log("j");
+  } else {
+    submitBtn.disabled = true;
   }
 });
 
