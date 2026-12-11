@@ -18,7 +18,6 @@ let isLoading = false;
 let count = 1;
 let language = "en";
 let hasStartGame = false;
-
 let remainingIndices = [];
 const gameAssessment = {
   correct: 0,
@@ -121,12 +120,13 @@ languagePreference.addEventListener("change", (e) => {
 // HANDLES START GAME
 startGame.addEventListener("click", () => {
   hasStartGame = true;
+  startGame.disabled = true;
   gameResult.textContent = "";
   gameCorrections.textContent = "";
   resetBtns.innerHTML = "";
   scrambledWords = [];
-  remainingIndices = [];
-  // submitBtn.disabled = true;
+  gameAssessment.correction = [];
+  gameAssessment.correct = 0;
   startGame.textContent === "Restart Game"
     ? (startGame.textContent = "Start Game")
     : "";
@@ -218,6 +218,7 @@ function endGame() {
     nextBtn.disabled = true;
     playAgain.disabled = true;
     cancel.disabled = true;
+    startGame.disabled = false;
   });
 }
 
