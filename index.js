@@ -34,22 +34,30 @@ submitBtn.disabled = true;
 const fetchWords = async () => {
   isLoading = true;
   try {
-    const res = await fetch(fetchUrl());
-    console.log(res);
+    //fetch radom url
+    const radomDataRes = await fetch(randomFetchUrl());
+    //fetch dictionary url
+    const dicDataRes = await fetch(dicFetchUrl());
+
     // 1. Check res.ok FIRST
-    if (!res.ok) {
-      throw new Error(`Failed to fetch puzzles: ${res.status}`);
+    if (!radomDataRes.ok || !dicDataRes.ok) {
+      throw new Error(
+        `Failed to fetch puzzles: ${radomDataRes.status} and ${dicDataRes.status}`
+      );
     }
 
     // 2. Parse JSON only after confirming the response succeeded
-    const data = await res.json();
-    if (res.ok) {
+    const randomData = await radomDataRes.json();
+    const dicData = await dicDataRes.json();
+    console.log(dicData);
+    if (radomDataRes.ok && dicDataRes.ok) {
       isLoading = false;
-      console.log(data);
-      unscrambledWords = [...data];
-      data.forEach((word) => {
+      console.log(randomData);
+      unscrambledWords = [...randomData];
+      randomData.forEach((word) => {
         scrambledWords.push(scrambleWord(word));
       });
+      console.log(unscrambledWords[index]);
       remainingIndices = scrambledWords.map((_, index) => index);
       pickNextWord();
       console.log(remainingIndices);
@@ -65,7 +73,7 @@ const fetchWords = async () => {
 
 // GAME LEVEL LOGIC
 gameLevel.addEventListener("change", (e) => {
-  fetchUrl();
+  randomFetchUrl();
   if (e.target.selectedOptions[0] === gameLevel.options[1]) {
     return (count = 1);
   } else if (e.target.selectedOptions[0] === gameLevel.options[2]) {
@@ -77,7 +85,7 @@ gameLevel.addEventListener("change", (e) => {
 
 // LANGUAGE-PREFERENCE LOGIC
 languagePreference.addEventListener("change", (e) => {
-  fetchUrl();
+  randomFetchUrl();
   switch (e.target.value) {
     case "en":
       language;
@@ -145,12 +153,20 @@ startGame.addEventListener("click", () => {
   }
 });
 
-// FETCH URL API
-function fetchUrl() {
-  const apiUrl = ` https://random-word-api.herokuapp.com/word?number=5&diff=${count}&lang=${language}`;
-  return apiUrl;
+// FETCH RANDOM URL API
+function randomFetchUrl() {
+  const randomApiUrl = ` https://random-word-api.herokuapp.com/word?number=5&diff=${count}&lang=${language}`;
+  return randomApiUrl;
 }
-fetchUrl();
+randomFetchUrl();
+
+//  FETCH DICTIONARY URL API
+function dicFetchUrl() {
+  console.log(unscrambledWords[index]);
+  const dicApiUrl = `https://freedictionaryapi.com/api/v1/entries/&lang=${language}/${unscrambledWords[index]}`;
+  return dicApiUrl;
+}
+// console.log(dicFetchUrl);
 
 // RANDOM WORD LOGIC
 function scrambleWord(word) {
