@@ -64,3 +64,6 @@ label {
   outline: none;
   cursor: pointer;
 }
+#reset-btns {
+  margin-top: 1rem;
+}

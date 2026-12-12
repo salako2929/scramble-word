@@ -258,6 +258,7 @@ userInput.addEventListener("keyup", (e) => {
 
 //SUBMIT LOGIC
 submitBtn.addEventListener("click", () => {
+  submitBtn.disabled = true;
   nextBtn.disabled = false;
   const isCorrect =
     userInput.value.trim().toLowerCase() ===
@@ -280,6 +281,7 @@ submitBtn.addEventListener("click", () => {
 
 //NEXT BUTTON LOGIC
 nextBtn.addEventListener("click", () => {
+  submitBtn.disabled = false;
   nextBtn.disabled = true;
   pickNextWord();
 });
