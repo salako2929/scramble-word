@@ -49,21 +49,19 @@ const fetchWords = async () => {
     // 2. Parse JSON only after confirming the response succeeded
     const randomData = await radomDataRes.json();
     const dicData = await dicDataRes.json();
-    console.log(dicData);
     if (radomDataRes.ok && dicDataRes.ok) {
       isLoading = false;
       console.log(randomData);
+      // console.log(dicData.source.url);
       unscrambledWords = [...randomData];
+      console.log(unscrambledWords[index]);
+      console.log(dicData);
       randomData.forEach((word) => {
         scrambledWords.push(scrambleWord(word));
       });
-      console.log(unscrambledWords[index]);
       remainingIndices = scrambledWords.map((_, index) => index);
       pickNextWord();
       console.log(remainingIndices);
-      // submitBtn.disabled = false;
-
-      // return scrambledWords;
     }
   } catch (err) {
     console.error(err.message);
@@ -162,11 +160,11 @@ randomFetchUrl();
 
 //  FETCH DICTIONARY URL API
 function dicFetchUrl() {
-  console.log(unscrambledWords[index]);
-  const dicApiUrl = `https://freedictionaryapi.com/api/v1/entries/&lang=${language}/${unscrambledWords[index]}`;
+  const dicApiUrl = `https://freedictionaryapi.com/api/v1/entries/${language}/${unscrambledWords[index]}`;
+  // console.log(dicApiUrl);
+  // console.log(currentPuzzle);
   return dicApiUrl;
 }
-// console.log(dicFetchUrl);
 
 // RANDOM WORD LOGIC
 function scrambleWord(word) {
@@ -190,10 +188,10 @@ function pickNextWord() {
   index = remainingIndices[randomPos]; // this produce the same value as the randomPos since the value stored in the remainingIndices is the same as the position index[0,1,2,3,4]
   // console.log(index);
   remainingIndices.splice(randomPos, 1); // remove so it can't repeat(stating where it will start and how many element it removing from the array)
-
   currentPuzzle = scrambledWords[index];
   currentAnswer = resetTextContent();
   renderPuzzle(currentPuzzle);
+  dicFetchUrl();
 }
 
 function endGame() {
