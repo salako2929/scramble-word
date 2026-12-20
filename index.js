@@ -34,34 +34,48 @@ submitBtn.disabled = true;
 const fetchWords = async () => {
   isLoading = true;
   try {
-    //fetch radom url
-    const radomDataRes = await fetch(randomFetchUrl());
-    //fetch dictionary url
-    const dicDataRes = await fetch(dicFetchUrl());
+    //fetch radom url & fetch dictionary url
+    const randomDataRes = await fetch(randomFetchUrl());
+    // const [randomDataRes, dicDataRes] = await Promise.all([
+    //   fetch(randomFetchUrl()),
+    //   fetch(dicFetchUrl()),
+    // ]);
 
     // 1. Check res.ok FIRST
-    if (!radomDataRes.ok || !dicDataRes.ok) {
-      throw new Error(
-        `Failed to fetch puzzles: ${radomDataRes.status} and ${dicDataRes.status}`
-      );
+    if (!randomDataRes.ok) {
+      throw new Error(`Failed to fetch puzzles: ${randomDataRes.status}`);
     }
 
     // 2. Parse JSON only after confirming the response succeeded
-    const randomData = await radomDataRes.json();
-    const dicData = await dicDataRes.json();
-    if (radomDataRes.ok && dicDataRes.ok) {
+    const randomData = await randomDataRes.json();
+    // const [randomData, dicData] = await Promise.all([
+    //   randomDataRes.json(),
+    //   dicDataRes.json(),
+    // ]);
+    if (randomDataRes.ok) {
       isLoading = false;
       console.log(randomData);
       // console.log(dicData.source.url);
       unscrambledWords = [...randomData];
-      console.log(unscrambledWords[index]);
-      console.log(dicData);
       randomData.forEach((word) => {
         scrambledWords.push(scrambleWord(word));
       });
       remainingIndices = scrambledWords.map((_, index) => index);
+
+      const results = await Promise.allSettled(
+        unscrambledWords.map((word) =>
+          fetch(dicFetchUrl(word)).then((res) => {
+            if (!res.ok) throw new Error(`No definition for "${word}"`);
+            return res.json();
+          })
+        )
+      );
+      // console.log(typeof results, results)
+      definitions = results.map((r) =>
+        r.status === "fulfilled" ? r.value : null
+      );
+      console.log(definitions);
       pickNextWord();
-      console.log(remainingIndices);
     }
   } catch (err) {
     console.error(err.message);
@@ -140,13 +154,7 @@ startGame.addEventListener("click", () => {
   fetchWords();
   if (!isLoading) {
     // console.log(puzzles);
-    // console.log(currentPuzzle);
   } else {
-    // toggleDisabled(startGame);
-    // toggleDisabled(submitBtn);
-    // gameCorrections.innerHTML = "";
-    // gameResult.textContent = "...Loading";
-    // gameResult.innerHTML = "";
     renderPuzzle(unscrambledWords);
   }
 });
@@ -156,13 +164,11 @@ function randomFetchUrl() {
   const randomApiUrl = ` https://random-word-api.herokuapp.com/word?number=5&diff=${count}&lang=${language}`;
   return randomApiUrl;
 }
-randomFetchUrl();
+// randomFetchUrl();
 
 //  FETCH DICTIONARY URL API
-function dicFetchUrl() {
-  const dicApiUrl = `https://freedictionaryapi.com/api/v1/entries/${language}/${unscrambledWords[index]}`;
-  // console.log(dicApiUrl);
-  // console.log(currentPuzzle);
+function dicFetchUrl(word) {
+  const dicApiUrl = `https://freedictionaryapi.com/api/v1/entries/${language}/${word}`;
   return dicApiUrl;
 }
 
@@ -186,12 +192,10 @@ function pickNextWord() {
   const randomPos = Math.floor(Math.random() * remainingIndices.length); // this pick a random num based on the length of remainingIndices
   // console.log(randomPos);
   index = remainingIndices[randomPos]; // this produce the same value as the randomPos since the value stored in the remainingIndices is the same as the position index[0,1,2,3,4]
-  // console.log(index);
   remainingIndices.splice(randomPos, 1); // remove so it can't repeat(stating where it will start and how many element it removing from the array)
   currentPuzzle = scrambledWords[index];
   currentAnswer = resetTextContent();
   renderPuzzle(currentPuzzle);
-  dicFetchUrl();
 }
 
 function endGame() {
