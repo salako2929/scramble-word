@@ -1,11 +1,25 @@
-body {
+:root {
+  color: hsl(42 45.5% 95.7%) hsl(37.9 25.3% 85.3%) hsl(253.2 55.7% 47.8%)
+    hsl(0 0% 100%) hsl(257.5 31.6% 14.9%) hsl(266.3 8.3% 37.6%)
+    hsl(36.9 18.3% 86.1%) hsl(256.5 46.8% 21.4%) hsl(39.7 87.4% 68.8%)
+    hsl(257.6 90% 72.5% / 29%) hsl(256.8 98% 80%) hsl(260 100% 96.5%)
+    hsl(32.3 62.8% 45.3%) hsl(0 0% 100%) hsl(261.6 89.3% 89%)
+    hsl(258.8 82.8% 88.6%) hsl(30 50% 99.2%) hsl(270 37.5% 96.9%)
+    hsl(276 20% 95.1%) hsl(260 91.3% 95.5%);
+}
+
+* {
   background-color: hsl(42 45.5% 95.7%);
+  margin: 0;
+  padding: 0;
 }
 #scramble-header {
+  margin-top: 30px;
   display: flex;
   justify-content: space-between;
   margin-left: 50px;
   margin-right: 50px;
+  margin-bottom: 30px;
 }
 #scramble-header h3 span {
   color: white;
@@ -24,12 +38,28 @@ main {
   margin-top: 50px;
 }
 #main-hd h6 {
-  color: hsl(256.8 98% 80%);
+  color: hsl(257, 64%, 63%);
+}
+#main-hd h1 {
+  margin-top: 5px;
+  font-size: 50px;
+}
+#main-hd p {
+  margin-top: 5px;
+  color: hsl(266.3 8.3% 37.6%);
+}
+#game-content {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+#game-display {
+  width: 60%;
+  padding: 50px;
+  background-color: hsl(256.5 46.8% 21.4%);
 }
 #container {
-  background: rgb(214, 211, 211);
   padding: 20px;
-  position: relative;
 }
 #userInput {
   outline: none;
@@ -61,7 +91,6 @@ label {
   cursor: pointer;
 }
 #game-level {
-  position: absolute;
   top: 90px;
   right: 4px;
   padding: 5px;
@@ -74,8 +103,6 @@ label {
   border: none;
   outline: none;
   position: absolute;
-  right: 4px;
-  top: 170px;
 }
 .playAgain-btn {
   padding: 1rem;
@@ -94,14 +121,4 @@ label {
 }
 #reset-btns {
   margin-top: 1rem;
-}
-
-:root {
-  color: hsl(42 45.5% 95.7%) hsl(37.9 25.3% 85.3%) hsl(253.2 55.7% 47.8%)
-    hsl(0 0% 100%) hsl(257.5 31.6% 14.9%) hsl(266.3 8.3% 37.6%)
-    hsl(36.9 18.3% 86.1%) hsl(256.5 46.8% 21.4%) hsl(39.7 87.4% 68.8%)
-    hsl(257.6 90% 72.5% / 29%) hsl(256.8 98% 80%) hsl(260 100% 96.5%)
-    hsl(32.3 62.8% 45.3%) hsl(0 0% 100%) hsl(261.6 89.3% 89%)
-    hsl(258.8 82.8% 88.6%) hsl(30 50% 99.2%) hsl(270 37.5% 96.9%)
-    hsl(276 20% 95.1%) hsl(260 91.3% 95.5%);
 }
