@@ -1,3 +1,31 @@
+body {
+  background-color: hsl(42 45.5% 95.7%);
+}
+#scramble-header {
+  display: flex;
+  justify-content: space-between;
+  margin-left: 50px;
+  margin-right: 50px;
+}
+#scramble-header h3 span {
+  color: white;
+  background-color: hsl(253.2 55.7% 47.8%);
+  padding: 9px;
+  border-radius: 6px;
+}
+#hd {
+  border-bottom: 1px solid hsl(37.9 25.3% 85.3%);
+}
+main {
+  margin-left: 50px;
+  margin-right: 50px;
+}
+#main-hd {
+  margin-top: 50px;
+}
+#main-hd h6 {
+  color: hsl(256.8 98% 80%);
+}
 #container {
   background: rgb(214, 211, 211);
   padding: 20px;
@@ -66,4 +94,14 @@ label {
 }
 #reset-btns {
   margin-top: 1rem;
+}
+
+:root {
+  color: hsl(42 45.5% 95.7%) hsl(37.9 25.3% 85.3%) hsl(253.2 55.7% 47.8%)
+    hsl(0 0% 100%) hsl(257.5 31.6% 14.9%) hsl(266.3 8.3% 37.6%)
+    hsl(36.9 18.3% 86.1%) hsl(256.5 46.8% 21.4%) hsl(39.7 87.4% 68.8%)
+    hsl(257.6 90% 72.5% / 29%) hsl(256.8 98% 80%) hsl(260 100% 96.5%)
+    hsl(32.3 62.8% 45.3%) hsl(0 0% 100%) hsl(261.6 89.3% 89%)
+    hsl(258.8 82.8% 88.6%) hsl(30 50% 99.2%) hsl(270 37.5% 96.9%)
+    hsl(276 20% 95.1%) hsl(260 91.3% 95.5%);
 }
