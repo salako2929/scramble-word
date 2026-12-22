@@ -64,34 +64,59 @@ main {
   background-color: hsl(256.5 46.8% 21.4%);
 }
 #game-response {
-  padding: 30px;
+  padding: 40px;
   min-width: 800px;
   background-color: hsl(0 0% 100%);
   border-radius: 0px 0px 15px 15px;
 }
+#response {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: hsl(0 0% 100%);
+  height: 50px;
+}
+#game-content p {
+  font-weight: 800;
+  background-color: hsl(0 0% 100%);
+}
 #userInput {
+  /* margin-top: 10px; */
+  border: 50px thin hsl(256.8 98% 80%);
+  background-color: hsl(0 0% 100%);
+  padding: 20px;
+  width: 800px;
+  border-radius: 0.5rem;
+}
+#submitBtn {
+  /* padding: 10px; */
+  width: 15%;
+  border-radius: 5px;
   outline: none;
   border: none;
-  padding: 20px;
-  width: 70%;
-  border-radius: 0.3rem;
+  cursor: pointer;
+  background-color: hsl(253.2 55.7% 47.8%);
+  color: hsl(0 0% 100%);
 }
-#btns {
+/* #btns {
+  background-color: hsl(0 0% 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
   margin: 20px;
   margin-left: 0;
-}
+} */
+/*
 #nextBtn,
 #startGame,
-#submitBtn {
+ {
   padding: 1rem;
   border-radius: 5px;
   outline: none;
   border: none;
   cursor: pointer;
-  /* display: flex; */
   flex-direction: column;
   gap: 12px;
-  /* justify-content: center; */
   cursor: pointer;
 }
 #game-level {
@@ -125,4 +150,4 @@ main {
 }
 #reset-btns {
   margin-top: 1rem;
-}
+}*/
