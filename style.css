@@ -64,13 +64,39 @@ main {
   padding: 100px;
 } */
 #game-display {
-  padding: 100px;
+  padding: 5px;
+  height: 210px;
   min-width: 800px;
-  border-radius: 15px 15px 0px 0px;
+  border-radius: 20px 20px 0px 0px;
   background-color: hsl(256.5 46.8% 21.4%);
 }
+#puzzle-count {
+  margin-left: 20px;
+  background: hsl(256.5 46.8% 21.4%);
+  color: hsl(0 0% 100%);
+}
+#game-counter {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 20px 40px 20px;
+  background-color: hsl(256.5 46.8% 21.4%);
+}
+
+#unscrambledText {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border-radius: 15px;
+  padding: 20px;
+  font-size: 50px;
+  background-color: hsl(256.5 46.8% 21.4%);
+}
+#unscrambledText span {
+  padding: 20px;
+  border-radius: 15px;
+}
+
 #game-response {
-  padding: 40px;
+  padding: 50px;
   min-width: 800px;
   background-color: hsl(0 0% 100%);
   border-radius: 0px 0px 15px 15px;
@@ -87,8 +113,8 @@ main {
   background-color: hsl(0 0% 100%);
 }
 #userInput {
-  border: 50px thin hsl(256.8 98% 80%);
-  background-color: hsl(0 0% 100%);
+  border: 1px solid hsl(266.3 8.3% 37.6%);
+  background-color: hsl(270 37.5% 96.9%);
   padding: 20px;
   width: 800px;
   border-radius: 0.5rem;
@@ -112,7 +138,7 @@ main {
 }
 #nxt span {
   background-color: hsl(270 37.5% 96.9%);
-  padding: 3px;
+  padding: 5px;
   border-radius: 5px;
 }
 #nextBtn {
@@ -122,7 +148,16 @@ main {
   border: none;
   cursor: pointer;
   background-color: hsl(270 37.5% 96.9%);
-  padding: 5px;
+  padding: 7px;
+  color: hsl(266.3 8.3% 37.6%);
+}
+
+#game-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-left: 50px;
+  margin-right: 50px;
+  margin-top: 30px;
   color: hsl(266.3 8.3% 37.6%);
 }
 /*
