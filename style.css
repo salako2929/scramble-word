@@ -53,24 +53,28 @@ main {
   justify-content: space-between;
   margin-top: 20px;
 }
+/* #game-interactions {
+  width: 100%;
+  padding: 100px;
+} */
 #game-display {
-  width: 60%;
-  padding: 50px;
+  padding: 100px;
+  min-width: 800px;
+  border-radius: 15px 15px 0px 0px;
   background-color: hsl(256.5 46.8% 21.4%);
 }
-#container {
-  padding: 20px;
+#game-response {
+  padding: 30px;
+  min-width: 800px;
+  background-color: hsl(0 0% 100%);
+  border-radius: 0px 0px 15px 15px;
 }
 #userInput {
   outline: none;
   border: none;
-  padding: 5px;
-  width: 30%;
+  padding: 20px;
+  width: 70%;
   border-radius: 0.3rem;
-}
-label {
-  font-size: 20px;
-  font-weight: bold;
 }
 #btns {
   margin: 20px;
