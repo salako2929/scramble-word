@@ -59,10 +59,7 @@ main {
   justify-content: space-between;
   margin-top: 20px;
 }
-/* #game-interactions {
-  width: 100%;
-  padding: 100px;
-} */
+
 #game-display {
   padding: 5px;
   height: 210px;
@@ -78,20 +75,24 @@ main {
 #game-counter {
   display: flex;
   justify-content: space-between;
-  margin: 10px 20px 40px 20px;
+  margin: 20px 20px 30px 20px;
+  background-color: hsl(256.5 46.8% 21.4%);
+}
+#game-counter span {
+  color: hsl(0 0% 100%);
   background-color: hsl(256.5 46.8% 21.4%);
 }
 
 #unscrambledText {
   margin-top: 10px;
-  margin-bottom: 10px;
+  /* margin-bottom: 20px; */
   border-radius: 15px;
   padding: 20px;
   font-size: 50px;
   background-color: hsl(256.5 46.8% 21.4%);
 }
 #unscrambledText span {
-  padding: 20px;
+  padding: 23px;
   border-radius: 15px;
 }
 
@@ -118,6 +119,7 @@ main {
   padding: 20px;
   width: 800px;
   border-radius: 0.5rem;
+  font-size: 20px;
 }
 #submitBtn {
   /* padding: 10px; */
@@ -150,6 +152,21 @@ main {
   background-color: hsl(270 37.5% 96.9%);
   padding: 7px;
   color: hsl(266.3 8.3% 37.6%);
+}
+#sec-2 {
+  flex-grow: 0.5;
+}
+#hint-container {
+  background-color: hsl(260 60% 89.2%);
+  padding: 65px;
+  border-radius: 15px;
+}
+
+#settings-container {
+  margin-top: 15px;
+  background-color: hsl(0 0% 100%);
+  padding: 65px;
+  border-radius: 15px;
 }
 
 #game-footer {
