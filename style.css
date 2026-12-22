@@ -5,7 +5,13 @@
     hsl(257.6 90% 72.5% / 29%) hsl(256.8 98% 80%) hsl(260 100% 96.5%)
     hsl(32.3 62.8% 45.3%) hsl(0 0% 100%) hsl(261.6 89.3% 89%)
     hsl(258.8 82.8% 88.6%) hsl(30 50% 99.2%) hsl(270 37.5% 96.9%)
-    hsl(276 20% 95.1%) hsl(260 91.3% 95.5%);
+    hsl(276 20% 95.1%) hsl(260 91.3% 95.5%) hsl(265 23.1% 89.8%)
+    hsl(264.7 8.6% 38.6%) hsl(276 20% 95.1%) hsl(266.7 8.7% 40.4%)
+    hsl(30 50% 99.2%) hsl(264.7 8.6% 38.6%) hsl(257.5 31.6% 14.9%)
+    hsl(258 100% 98%) hsl(260 60% 89.2%) hsl(253.2 55.7% 47.8%)
+    hsl(260 91.3% 95.5%) hsl(262.3 61.4% 88.8%) hsl(262.7 78.7% 90.8%)
+    hsl(255.9 55.7% 39.8%) hsl(256.4 49.5% 42%) hsl(264 22% 35.7%)
+    hsl(253.2 55.7% 47.8%);
 }
 
 * {
@@ -81,7 +87,6 @@ main {
   background-color: hsl(0 0% 100%);
 }
 #userInput {
-  /* margin-top: 10px; */
   border: 50px thin hsl(256.8 98% 80%);
   background-color: hsl(0 0% 100%);
   padding: 20px;
@@ -98,16 +103,30 @@ main {
   background-color: hsl(253.2 55.7% 47.8%);
   color: hsl(0 0% 100%);
 }
-/* #btns {
-  background-color: hsl(0 0% 100%);
+#nxt {
   display: flex;
-  flex-direction: column;
-  gap: 15px;
-  margin: 20px;
-  margin-left: 0;
-} */
+  justify-content: space-between;
+  background-color: hsl(0 0% 100%);
+  margin-top: 15px;
+  /* width: 25%; */
+}
+#nxt span {
+  background-color: hsl(270 37.5% 96.9%);
+  padding: 3px;
+  border-radius: 5px;
+}
+#nextBtn {
+  width: 14%;
+  border-radius: 5px;
+  outline: none;
+  border: none;
+  cursor: pointer;
+  background-color: hsl(270 37.5% 96.9%);
+  padding: 5px;
+  color: hsl(266.3 8.3% 37.6%);
+}
 /*
-#nextBtn,
+
 #startGame,
  {
   padding: 1rem;
