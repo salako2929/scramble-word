@@ -59,6 +59,9 @@ main {
   justify-content: space-between;
   margin-top: 20px;
 }
+#game-interactions {
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.06);
+}
 
 #game-display {
   padding: 5px;
@@ -157,12 +160,16 @@ main {
   flex-grow: 0.5;
 }
 #hint-container {
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.06);
   background-color: hsl(260 60% 89.2%);
   padding: 65px;
   border-radius: 15px;
 }
-
+/* #hint-container article{
+ margin-top: 10px; 
+} */
 #settings-container {
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.06);
   margin-top: 15px;
   background-color: hsl(0 0% 100%);
   padding: 65px;
