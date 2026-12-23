@@ -162,20 +162,29 @@ main {
 #hint-container {
   box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.06);
   background-color: hsl(260 60% 89.2%);
-  padding: 6px; 
+  padding: 10px;
   border-radius: 15px;
 }
-#hint-container article{
- margin-top: 20px;
- margin-left: 30px;  
- font-size: 20px;
- font-weight: 800;
- background-color: hsl(260 60% 89.2%);
-} 
-#hint-container p{
+#hint-container article {
+  margin-top: 20px;
+  margin-left: 30px;
+  font-size: 20px;
+  font-weight: 800;
+  background-color: hsl(260 60% 89.2%);
+}
+#hint-container p {
   margin-top: 10px;
   margin-left: 15px;
+  font-weight: 300;
   background-color: hsl(260 60% 89.2%);
+}
+
+#hint {
+  margin: 15px 0px 15px 15px;
+  padding: 15px;
+  background-color: hsl(253.2 55.7% 47.8%);
+  border-radius: 15px;
+  color: hsl(0 0% 100%);
 }
 #settings-container {
   box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.06);
