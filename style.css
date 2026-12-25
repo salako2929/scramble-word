@@ -45,6 +45,7 @@ main {
 }
 #main-hd h6 {
   color: hsl(257, 64%, 63%);
+  font-weight: 800;
 }
 #main-hd h1 {
   margin-top: 5px;
@@ -85,7 +86,14 @@ main {
   color: hsl(0 0% 100%);
   background-color: hsl(256.5 46.8% 21.4%);
 }
-
+#progress { display: flex; gap: 4px; }
+#progress span {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.25);
+}
+#progress span.done { background: rgba(255, 255, 255, 0.85); }
 #unscrambledText {
   margin-top: 10px;
   /* margin-bottom: 20px; */
@@ -93,6 +101,30 @@ main {
   padding: 20px;
   font-size: 50px;
   background-color: hsl(256.5 46.8% 21.4%);
+}
+
+#word-card {
+  position: relative;
+  overflow: hidden;      /* clips the rings at the card edge */
+}
+#rings {
+  position: absolute;
+  right: -50px;
+  bottom: -60px;
+  width: 220px;
+  height: 220px;
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+#sparkle {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  width: 22px;
+  height: 22px;
+  fill: #a78bfa;
+  pointer-events: none;
 }
 #unscrambledText span {
   padding: 23px;
