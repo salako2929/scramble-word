@@ -101,17 +101,16 @@ main {
 }
 #unscrambledText {
   margin-top: 10px;
-  /* margin-bottom: 20px; */
   border-radius: 15px;
   padding: 20px;
   font-size: 50px;
   background-color: hsl(256.5 46.8% 21.4%);
 }
 
-#unscrambledText span {
+/* #unscrambledTextSpan {
   padding: 23px;
   border-radius: 15px;
-}
+} */
 
 #game-response {
   padding: 50px;

@@ -36,10 +36,6 @@ const fetchWords = async () => {
   try {
     //fetch radom url & fetch dictionary url
     const randomDataRes = await fetch(randomFetchUrl());
-    // const [randomDataRes, dicDataRes] = await Promise.all([
-    //   fetch(randomFetchUrl()),
-    //   fetch(dicFetchUrl()),
-    // ]);
 
     // 1. Check res.ok FIRST
     if (!randomDataRes.ok) {
@@ -48,14 +44,10 @@ const fetchWords = async () => {
 
     // 2. Parse JSON only after confirming the response succeeded
     const randomData = await randomDataRes.json();
-    // const [randomData, dicData] = await Promise.all([
-    //   randomDataRes.json(),
-    //   dicDataRes.json(),
-    // ]);
+
     if (randomDataRes.ok) {
       isLoading = false;
       console.log(randomData);
-      // console.log(dicData.source.url);
       unscrambledWords = [...randomData];
       randomData.forEach((word) => {
         scrambledWords.push(scrambleWord(word));
@@ -139,7 +131,7 @@ languagePreference.addEventListener("change", (e) => {
 
 // HANDLES START GAME
 startGame.addEventListener("click", () => {
-  hasStartGame = true;
+  isLoading = true;
   startGame.disabled = true;
   gameResult.textContent = "";
   gameCorrections.textContent = "";
@@ -150,13 +142,10 @@ startGame.addEventListener("click", () => {
   startGame.textContent === "Restart Game"
     ? (startGame.textContent = "Start Game")
     : "";
-
-  fetchWords();
-  if (!isLoading) {
-    // console.log(puzzles);
-  } else {
-    renderPuzzle(unscrambledWords);
+  if (isLoading) {
+    unscrambledText.textContent = "Loading...";
   }
+  fetchWords();
 });
 
 // FETCH RANDOM URL API
@@ -194,7 +183,7 @@ function pickNextWord() {
   index = remainingIndices[randomPos]; // this produce the same value as the randomPos since the value stored in the remainingIndices is the same as the position index[0,1,2,3,4]
   remainingIndices.splice(randomPos, 1); // remove so it can't repeat(stating where it will start and how many element it removing from the array)
   currentPuzzle = scrambledWords[index];
-  currentAnswer = resetTextContent();
+  // currentAnswer = resetTextContent();
   renderPuzzle(currentPuzzle);
 }
 
@@ -220,6 +209,7 @@ function endGame() {
   //PLAY AGAIN LOGIC
   playAgain.addEventListener("click", () => {
     isLoading = true;
+    hasStartGame = true;
     renderPuzzle(unscrambledWords);
     resetTextContent();
     pickNextWord();
@@ -261,9 +251,17 @@ function resetTextContent() {
 }
 
 function renderPuzzle(unscrambledWords) {
-  unscrambledText.textContent = isLoading
-    ? "Loading...."
-    : `Unscramble the word: ${unscrambledWords}`;
+  unscrambledText.textContent = "";
+  let ArrWord = Array.from(unscrambledWords);
+  console.log(ArrWord);
+  for (let i = 0; i < ArrWord.length; i++) {
+    let eachWord = document.createElement("span");
+    eachWord.style.padding = "23px";
+    eachWord.style.borderRadius = "15px";
+    eachWord.style.marginRight = "5px";
+    eachWord.textContent = ArrWord[i];
+    unscrambledText.appendChild(eachWord);
+  }
 }
 
 userInput.addEventListener("keyup", (e) => {
