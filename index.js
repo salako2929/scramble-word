@@ -11,6 +11,7 @@ const resetBtns = document.getElementById("reset-btns");
 const startGame = document.getElementById("startGame");
 const gameLevel = document.getElementById("game-level");
 const languagePreference = document.getElementById("language");
+const puzzleCount = document.getElementById("puzzle-count");
 
 // VARIABLE DECLARATIONS
 // let scrambledWords = ["roctdo", "eefvr", "amliaar", "cntecnhiia", "lplpooil"];
@@ -253,7 +254,7 @@ function resetTextContent() {
 function renderPuzzle(unscrambledWords) {
   unscrambledText.textContent = "";
   let ArrWord = Array.from(unscrambledWords);
-  console.log(ArrWord);
+  puzzleCount.textContent = `${ArrWord.length} LETTERS`;
   for (let i = 0; i < ArrWord.length; i++) {
     let eachWord = document.createElement("span");
     eachWord.style.padding = "23px";
@@ -285,8 +286,6 @@ submitBtn.addEventListener("click", () => {
     gameAssessment.correct++;
   } else {
     result.textContent = "❌ wrong";
-    // gameAssessment.correction[0].failed.push(scrambledWords[index]);
-    // gameAssessment.correction[1].corrected.push(unscrambledWords[index]);
     gameAssessment.correction.push({
       scrambled: scrambledWords[index],
       solution: unscrambledWords[index],
