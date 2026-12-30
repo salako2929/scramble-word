@@ -12,7 +12,7 @@ const startGame = document.getElementById("startGame");
 const gameLevel = document.getElementById("game-level");
 const languagePreference = document.getElementById("language");
 const puzzleCount = document.getElementById("puzzle-count");
-
+const wordCounter = document.getElementById("word-counter");
 // VARIABLE DECLARATIONS
 // let scrambledWords = ["roctdo", "eefvr", "amliaar", "cntecnhiia", "lplpooil"];
 let isLoading = false;
@@ -20,6 +20,7 @@ let count = 1;
 let language = "en";
 let hasStartGame = false;
 let remainingIndices = [];
+let eachWordCount = 1;
 const gameAssessment = {
   correct: 0,
   correction: [],
@@ -28,7 +29,7 @@ let scrambledWords = [];
 let unscrambledWords = [];
 let currentPuzzle;
 let index;
-nextBtn.disabled = true;
+// nextBtn.disabled = true;
 // submitBtn.disabled = true;
 
 // FUNCTIONS
@@ -151,7 +152,7 @@ startGame.addEventListener("click", () => {
 
 // FETCH RANDOM URL API
 function randomFetchUrl() {
-  const randomApiUrl = ` https://random-word-api.herokuapp.com/word?number=5&diff=${count}&lang=${language}`;
+  const randomApiUrl = ` https://random-word-api.herokuapp.com/word?number=10&diff=${count}&lang=${language}`;
   return randomApiUrl;
 }
 // randomFetchUrl();
@@ -172,6 +173,11 @@ function scrambleWord(word) {
   console.log(wordArr.join(""));
   return wordArr.join("");
 }
+function wordIncrement() {
+  eachWordCount < 9
+    ? (wordCounter.textContent = `0${eachWordCount++}`)
+    : (wordCounter.textContent = eachWordCount++);
+}
 
 // PICK NEXT WORD LOGIC
 function pickNextWord() {
@@ -184,7 +190,8 @@ function pickNextWord() {
   index = remainingIndices[randomPos]; // this produce the same value as the randomPos since the value stored in the remainingIndices is the same as the position index[0,1,2,3,4]
   remainingIndices.splice(randomPos, 1); // remove so it can't repeat(stating where it will start and how many element it removing from the array)
   currentPuzzle = scrambledWords[index];
-  // currentAnswer = resetTextContent();
+  currentAnswer = resetTextContent();
+  wordIncrement();
   renderPuzzle(currentPuzzle);
 }
 
@@ -224,7 +231,7 @@ function endGame() {
     startGame.textContent = "Restart Game";
     result.textContent = "";
     // submitBtn.disabled = true;
-    nextBtn.disabled = true;
+    // nextBtn.disabled = true;
     playAgain.disabled = true;
     cancel.disabled = true;
     startGame.disabled = false;
@@ -297,7 +304,7 @@ submitBtn.addEventListener("click", () => {
 //NEXT BUTTON LOGIC
 nextBtn.addEventListener("click", () => {
   // submitBtn.disabled = false;
-  nextBtn.disabled = true;
+  // nextBtn.disabled = true;
   pickNextWord();
 });
 let eachLine;
