@@ -29,7 +29,7 @@ let unscrambledWords = [];
 let currentPuzzle;
 let index;
 nextBtn.disabled = true;
-submitBtn.disabled = true;
+// submitBtn.disabled = true;
 
 // FUNCTIONS
 const fetchWords = async () => {
@@ -190,7 +190,7 @@ function pickNextWord() {
 
 function endGame() {
   // resetTextContent();
-  submitBtn.disabled = true;
+  // submitBtn.disabled = true;
 
   //Display total score
   gameResult.innerHTML = `Your total score : ${gameAssessment.correct}/${scrambledWords.length}`;
@@ -216,14 +216,14 @@ function endGame() {
     pickNextWord();
     resetGame();
     fetchWords();
-    submitBtn.disabled = true;
+    // submitBtn.disabled = true;
   });
   //QUIT GAME LOGIC
   cancel.addEventListener("click", () => {
     unscrambledText.textContent = "Thanks for playing😊";
     startGame.textContent = "Restart Game";
     result.textContent = "";
-    submitBtn.disabled = true;
+    // submitBtn.disabled = true;
     nextBtn.disabled = true;
     playAgain.disabled = true;
     cancel.disabled = true;
@@ -265,27 +265,27 @@ function renderPuzzle(unscrambledWords) {
   }
 }
 
-userInput.addEventListener("keyup", (e) => {
-  if (e.target.value && hasStartGame) {
-    submitBtn.disabled = false;
-  } else {
-    submitBtn.disabled = true;
-  }
-});
+// userInput.addEventListener("keyup", (e) => {
+//   if (e.target.value && hasStartGame) {
+//     submitBtn.disabled = false;
+//   } else {
+//     submitBtn.disabled = true;
+//   }
+// });
 
 //SUBMIT LOGIC
 submitBtn.addEventListener("click", () => {
-  submitBtn.disabled = true;
-  nextBtn.disabled = false;
+  // submitBtn.disabled = true;
+  // nextBtn.disabled = false;
   const isCorrect =
     userInput.value.trim().toLowerCase() ===
     unscrambledWords[index].toLowerCase();
   console.log(unscrambledWords[index].toLowerCase());
   if (isCorrect) {
-    result.textContent = "✔️ correct";
+    result.textContent = "✔️";
     gameAssessment.correct++;
   } else {
-    result.textContent = "❌ wrong";
+    result.textContent = "❌";
     gameAssessment.correction.push({
       scrambled: scrambledWords[index],
       solution: unscrambledWords[index],
@@ -296,7 +296,7 @@ submitBtn.addEventListener("click", () => {
 
 //NEXT BUTTON LOGIC
 nextBtn.addEventListener("click", () => {
-  submitBtn.disabled = false;
+  // submitBtn.disabled = false;
   nextBtn.disabled = true;
   pickNextWord();
 });

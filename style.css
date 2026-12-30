@@ -121,7 +121,6 @@ main {
 #response {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
   background-color: hsl(0 0% 100%);
   height: 50px;
 }
@@ -133,9 +132,14 @@ main {
   border: 1px solid hsl(266.3 8.3% 37.6%);
   background-color: hsl(270 37.5% 96.9%);
   padding: 20px;
-  width: 800px;
+  width: 650px;
   border-radius: 0.5rem;
   font-size: 20px;
+}
+#result {
+  font-size: 25px;
+  padding: 10px;
+  background: none;
 }
 #submitBtn {
   display: inline-flex;
