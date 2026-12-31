@@ -77,6 +77,10 @@ const fetchWords = async () => {
   }
 };
 
+//TOGGLE DESIGN
+function toggleDesign(btn) {
+  console.log(btn.classList.toggle(".isOn"));
+}
 // GAME LEVEL LOGIC
 gameLevel.addEventListener("change", (e) => {
   randomFetchUrl();
@@ -148,11 +152,12 @@ startGame.addEventListener("click", () => {
     unscrambledText.textContent = "Loading...";
   }
   fetchWords();
+  toggleDesign(submitBtn);
 });
 
 // FETCH RANDOM URL API
 function randomFetchUrl() {
-  const randomApiUrl = ` https://random-word-api.herokuapp.com/word?number=10&diff=${count}&lang=${language}`;
+  const randomApiUrl = ` https://random-word-api.herokuapp.com/word?number=5&diff=${count}&lang=${language}`;
   return randomApiUrl;
 }
 // randomFetchUrl();

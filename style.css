@@ -159,6 +159,11 @@ main {
   background-color: hsl(253.2 55.7% 47.8%);
   color: hsl(0 0% 100%);
 }
+#submitBtn.isOn {
+  background-color: #28a745;
+  border-color: #218838;
+  color: #ffffff;
+}
 #nxt {
   display: flex;
   justify-content: space-between;
@@ -191,6 +196,7 @@ main {
   background-color: hsl(270 37.5% 96.9%);
   color: hsl(266.3 8.3% 37.6%);
 }
+
 /* #submitBtn, #nextBtn, #start-btn {
   display: inline-flex;
   align-items: center;
